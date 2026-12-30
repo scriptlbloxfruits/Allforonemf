@@ -1,11 +1,11 @@
 package net.autohit;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -28,9 +28,9 @@ public class AutoHitMod implements ClientModInitializer {
 
         KeyBinding.Category category = KeyBinding.Category.create(Identifier.of(MOD_ID, "main"));
         toggleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.autohit.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, category));
+                "key.autohit.toggle", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_R, category));
         settingsKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.autohit.settings", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, category));
+                "key.autohit.settings", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, category));
 
         ClientTickEvents.END_CLIENT_TICK.register(AutoHitMod::onTick);
         AutoHitHud.register();
@@ -39,7 +39,7 @@ public class AutoHitMod implements ClientModInitializer {
     private static void onTick(MinecraftClient client) {
         AutoHitConfig config = AutoHitConfig.get();
 
-        while (toggleKey.consumeClick()) {
+        while (toggleKey.wasPressed()) {
             if (client.player == null) {
                 continue;
             }
@@ -52,7 +52,7 @@ public class AutoHitMod implements ClientModInitializer {
             client.player.sendMessage(Text.translatable(config.enabled ? "autohit.message.on" : "autohit.message.off"), true);
         }
 
-        while (settingsKey.consumeClick()) {
+        while (settingsKey.wasPressed()) {
             if (client.currentScreen == null) {
                 client.setScreen(new AutoHitSettingsScreen(null));
             }
