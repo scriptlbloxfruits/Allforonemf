@@ -30,6 +30,8 @@ public final class AutoHitConfig {
     public boolean enabled = false;
     /** Hits only land when the attack bar is at least this full (0-100 percent). */
     public int cooldownGate = 100;
+    /** 100 = never misses; 50 = misses about 2 hits in 10. Also adds small human timing. */
+    public int humanize = 100;
     public boolean weaponOnly = false;
     public boolean allowSingleplayer = true;
     public List<String> allowedServers = new ArrayList<>();
@@ -55,6 +57,7 @@ public final class AutoHitConfig {
                         loaded.targets = new LinkedHashMap<>();
                     }
                     loaded.cooldownGate = Math.max(0, Math.min(100, loaded.cooldownGate));
+                    loaded.humanize = Math.max(0, Math.min(100, loaded.humanize));
                     return loaded;
                 }
             } catch (IOException | JsonParseException e) {
