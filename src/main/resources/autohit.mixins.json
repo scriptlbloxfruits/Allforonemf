@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "net.autohit.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftClientAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
