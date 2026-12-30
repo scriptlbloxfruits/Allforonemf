@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "autohit",
+  "version": "${version}",
+  "name": "AutoHit",
+  "description": "Client-side auto-hit for your own private servers. Works in single player and on the server addresses you allow in its settings. Targets players and every mob type. Never reads, collects or sends logs.",
+  "authors": [
+    "You"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "net.autohit.AutoHitMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
