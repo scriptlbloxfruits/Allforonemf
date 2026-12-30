@@ -87,7 +87,9 @@ public class AutoHitSettingsScreen extends Screen {
 
         this.addDrawableChild(new CooldownSlider(left + half + 6, y, half, 18));
 
-        int gridTop = 92;
+        this.addDrawableChild(new HumanizerSlider(left, 78, gridWidth, 18));
+
+        int gridTop = 114;
         int gap = 4;
         int buttonWidth = (gridWidth - gap * (COLUMNS - 1)) / COLUMNS;
         int start = page * PER_PAGE;
@@ -168,7 +170,7 @@ public class AutoHitSettingsScreen extends Screen {
         context.drawCenteredTextWithShadow(this.textRenderer, serverStatus(config), this.width / 2, 20, serverStatusColor(config));
         context.drawCenteredTextWithShadow(this.textRenderer,
                 Text.literal("Targets - page " + (page + 1) + " of " + pageCount + " (" + types.size() + " types)"),
-                this.width / 2, 80, 0xFFB0B0B0);
+                this.width / 2, 102, 0xFFB0B0B0);
     }
 
     private Text serverStatus(AutoHitConfig config) {
@@ -224,6 +226,27 @@ public class AutoHitSettingsScreen extends Screen {
         protected void applyValue() {
             AutoHitConfig config = AutoHitConfig.get();
             config.cooldownGate = (int) Math.round(this.value * 100.0);
+            config.save();
+        }
+    }
+
+    private static class HumanizerSlider extends SliderWidget {
+        HumanizerSlider(int x, int y, int width, int height) {
+            super(x, y, width, height, Text.empty(), AutoHitConfig.get().humanize / 100.0);
+            this.updateMessage();
+        }
+
+        @Override
+        protected void updateMessage() {
+            AutoHitConfig config = AutoHitConfig.get();
+            int misses = Math.round((100 - config.humanize) * 0.04F);
+            this.setMessage(Text.literal("Humanizer: " + config.humanize + "% (misses " + misses + " in 10)"));
+        }
+
+        @Override
+        protected void applyValue() {
+            AutoHitConfig config = AutoHitConfig.get();
+            config.humanize = (int) Math.round(this.value * 100.0);
             config.save();
         }
     }
