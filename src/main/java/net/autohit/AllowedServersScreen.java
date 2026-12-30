@@ -115,7 +115,7 @@ public class AllowedServersScreen extends Screen {
 
         context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 8, 0xFFFFFFFF);
         context.drawWrappedText(this.textRenderer,
-                "AutoHit only works on the addresses listed here. In multiplayer, type the address exactly as it is in your server list - add the port when it is not 25565. Use *.yourdomain.com to allow every subdomain.",
+                Text.literal("AutoHit only works on the addresses listed here. In multiplayer, type the address exactly as it is in your server list - add the port when it is not 25565. Use *.yourdomain.com to allow every subdomain."),
                 left, 22, gridWidth, 0xFFB0B0B0, false);
 
         AutoHitConfig config = AutoHitConfig.get();
