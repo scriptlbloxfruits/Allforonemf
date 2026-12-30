@@ -1,0 +1,9 @@
+{
+  "key.categories.autohit.main": "AutoHit",
+  "key.categories.autohit": "AutoHit",
+  "key.autohit.toggle": "Toggle AutoHit",
+  "key.autohit.settings": "Open AutoHit settings",
+  "autohit.message.on": "AutoHit ON",
+  "autohit.message.off": "AutoHit OFF",
+  "autohit.message.blocked": "AutoHit is off here: this server is not in your allowed list (Right Shift to add it)"
+}
